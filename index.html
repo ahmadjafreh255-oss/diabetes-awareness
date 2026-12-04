@@ -23,12 +23,24 @@ button{transition:transform .15s,background .2s}button:active{transform:scale(.9
 .gr,.dc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.k{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:14px}.k b{display:block;margin-bottom:4px;font-size:16px}.ok2{border-top:4px solid var(--ok)}.wa2{border-top:4px solid var(--wa)}.bd2{border-top:4px solid var(--bad)}
 .dt{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}.dt button{flex:none;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:20px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer}.dt button.on{background:var(--pr);color:var(--bg);animation:pp .3s}
 .lr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);animation:fd .3s}.cl{stroke-dasharray:1000;stroke-dashoffset:1000;animation:dr 1.2s forwards}.q label{transition:background .2s,border-color .2s}.q label:hover{border-color:var(--pr)}.pb{height:6px;background:var(--bd);border-radius:6px;overflow:hidden}.pb i{display:block;height:100%;background:var(--pr);transition:width .4s}
+
+/* AI assistant */
+.aiwrap{display:grid;grid-template-rows:auto 1fr auto;min-height:440px;max-height:70vh;background:var(--cd);border:1px solid var(--bd);border-radius:16px;overflow:hidden;margin:12px 0}
+.aihead{padding:12px 14px;background:var(--pr);color:white}.aihead b{display:block;font-size:17px}.aihead small{opacity:.9}
+.aimessages{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:260px;background:var(--bg)}
+.aimsg{max-width:88%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:14px}
+.aimsg.user{align-self:flex-start;background:var(--pr);color:white;border-bottom-right-radius:4px}
+.aimsg.bot{align-self:flex-end;background:var(--cd);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.aiinput{padding:10px;border-top:1px solid var(--bd);background:var(--cd)}.aiinput textarea{width:100%;box-sizing:border-box;min-height:64px;resize:vertical;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.aiinput .r{justify-content:space-between}.aiinput button:disabled{opacity:.55;cursor:not-allowed}.aitips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.aitips button{font-size:12px;padding:5px 9px}
+@media(max-width:520px){.aiwrap{max-height:72vh}.aimsg{max-width:94%}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><h1>🩺 حياة بلا مضاعفات</h1><p>دليل تثقيفي عن السكري، للتوعية وليس بديلاً عن الطبيب</p></header>
 <button id="mb" aria-label="القائمة">☰</button><nav id="nv"></nav><main>
 
-<section class="s" id="home"><div class="hero"><span class="m">توعية · متابعة · وقاية</span><h2>حياة بلا مضاعفات</h2><p>معرفة صحية نتشاركها: تثقيف عن السكري، متابعة القراءات، تغذية، وقائمة خاصة بالسكري المناعي.</p><div class="r"><button class="b" onclick="show('log')">سجل السكر</button><button class="b" onclick="show('learn')">ابدأ بالتثقيف</button></div></div>
+<section class="s" id="home"><div class="hero"><span class="m">توعية · متابعة · وقاية</span><h2>حياة بلا مضاعفات</h2><p>معرفة صحية نتشاركها: تثقيف عن السكري، متابعة القراءات، تغذية، وقائمة خاصة بالسكري المناعي.</p><div class="r"><button class="b" onclick="show('log')">سجل السكر</button><button class="b" onclick="show('learn')">ابدأ بالتثقيف</button><button class="b" onclick="show('ai')">اسأل المساعد الذكي ✨</button></div></div>
 <div class="c"><h3>ما هو السكري؟</h3><p>حالة مزمنة يرتفع فيها سكر الدم لأن الجسم لا يُنتج إنسولين كافياً أو لا يستجيب له. التحكم الجيد بالسكر مع المتابعة المنتظمة هو أفضل وسيلة لتجنب المضاعفات.</p></div>
 <div class="c"><h3>الأنواع</h3><ul><li><b>النوع الأول:</b> مناعي ذاتي، يهاجم الجسم خلايا بيتا فيتوقف الإنسولين تقريباً. يحتاج إنسولين دائماً.</li><li><b>النوع الثاني:</b> مقاومة للإنسولين مع نقص نسبي، وهو الأكثر شيوعاً ويرتبط بنمط الحياة والوراثة.</li><li><b>سكري الحمل:</b> يظهر أثناء الحمل وغالباً يزول بعد الولادة، لكنه يرفع خطر النوع الثاني لاحقاً.</li><li><b>أنواع أخرى:</b> مثل السكري الوراثي المبكر (MODY) والناتج عن أدوية أو أمراض البنكرياس.</li></ul></div>
 <div class="c"><h3>الأعراض</h3><p>عطش شديد، كثرة التبول، جوع مفرط، تعب، تشوش الرؤية، بطء التئام الجروح، ونزول الوزن دون سبب (خاصة في النوع الأول). قد لا تظهر أعراض في النوع الثاني لسنوات، لذلك الفحص مهم.</p></div>
@@ -73,12 +85,21 @@ button{transition:transform .15s,background .2s}button:active{transform:scale(.9
 
 <section class="s" id="quiz" hidden><h2>اختبر معلوماتك</h2><div class="c q" id="qz"></div></section>
 
+
+<section class="s" id="ai" hidden><h2>✨ المساعد الذكي للسكري</h2>
+<div class="c"><p>اسأل عن السكري، التغذية، القراءات، الأعراض، أو المصطلحات الطبية. المساعد يستخدم الذكاء الاصطناعي لتقديم معلومات تثقيفية باللغة العربية.</p><p class="m">تنبيه: هذه الأداة للتثقيف فقط وليست تشخيصاً أو بديلاً عن الطبيب. لا تدخل اسمك أو معلوماتك الشخصية أو بياناتك الطبية الحساسة. لا تستخدمها في الطوارئ.</p></div>
+<div class="aiwrap"><div class="aihead"><b>🩺 اسأل مساعد حياة بلا مضاعفات</b><small>إجابات تثقيفية بالعربية · مدعوم بالذكاء الاصطناعي</small></div>
+<div class="aimessages" id="aimessages" aria-live="polite"><div class="aimsg bot">أهلاً بك! أنا مساعدك التثقيفي عن السكري. كيف أقدر أساعدك اليوم؟</div></div>
+<div class="aiinput"><textarea id="aiquestion" maxlength="1200" placeholder="اكتب سؤالك هنا..." aria-label="اكتب سؤالك"></textarea><div class="r"><button class="b" id="aisend">إرسال السؤال</button><button class="b" id="aiclear" type="button">محادثة جديدة</button><span class="m" id="aistatus">اكتب سؤالك واضغط إرسال</span></div>
+<div class="aitips"><button type="button" class="b" data-ai="ما الفرق بين السكري من النوع الأول والنوع الثاني؟">الفرق بين النوعين</button><button type="button" class="b" data-ai="ما معنى تحليل HbA1c؟">ما هو HbA1c؟</button><button type="button" class="b" data-ai="ما هي النصائح العامة للتغذية مع السكري؟">التغذية</button></div></div></div>
+<p class="m">إذا كان هناك فقدان وعي أو صعوبة تنفس أو قيء مستمر أو أعراض حماض كيتوني، اطلب الإسعاف/الرعاية الطارئة فوراً ولا تنتظر رد المساعد.</p></section>
+
 <section class="s" id="src" hidden><h2>المصادر وإخلاء المسؤولية</h2>
 <div class="c"><p>هذه الصفحة للتثقيف العام وغير مراجَعة طبياً، ولا تغني عن الطبيب. لا تغيّر دواءك بناءً عليها.</p><ul><li>WHO: who.int/health-topics/diabetes</li><li>IDF: idf.org</li><li>ADA Standards of Care: diabetesjournals.org</li><li>CDC: cdc.gov/diabetes</li><li>NIDDK: niddk.nih.gov</li></ul></div></section>
 </main><footer class="m" style="text-align:center;padding:12px">للتثقيف العام وليس بديلاً عن الطبيب · حياة بلا مضاعفات</footer>
 <script>
 const $=s=>document.querySelector(s),ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const T=[["home","🏠 الرئيسية"],["learn","📚 تثقيف وتوعية"],["comp","⚠️ المضاعفات"],["log","📈 سجل السكر"],["food","🥗 التغذية والوجبات"],["auto","🧬 المناعة الذاتية"],["bmi","⚖️ حاسبة BMI"],["em","🚑 الطوارئ"],["quiz","📝 اختبار"],["src","🔗 المصادر"]];
+const T=[["home","🏠 الرئيسية"],["learn","📚 تثقيف وتوعية"],["comp","⚠️ المضاعفات"],["log","📈 سجل السكر"],["food","🥗 التغذية والوجبات"],["auto","🧬 المناعة الذاتية"],["bmi","⚖️ حاسبة BMI"],["ai","✨ المساعد الذكي"],["em","🚑 الطوارئ"],["quiz","📝 اختبار"],["src","🔗 المصادر"]];
 $("#nv").innerHTML="<div class='lg'>🩺 حياة بلا مضاعفات</div>"+T.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");$("#mb").onclick=()=>$("#nv").classList.toggle("open");
 function show(id){if(!T.some(t=>t[0]==id))id="home";document.querySelectorAll(".s").forEach(e=>e.hidden=e.id!=id);document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==id));$("#nv").classList.remove("open");try{history.replaceState(null,"","#"+id)}catch(e){}scrollTo(0,0)}
 $("#nv").onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
@@ -117,4 +138,25 @@ const q=qs[qi],o=sh(q[1].split("|").map((t,i)=>[t,i]));
 $("#qz").innerHTML=`<p class="m">سؤال ${qi+1} من ${qs.length}</p><div class="pb"><i style="width:${qi/qs.length*100}%"></i></div><h3>${q[0]}</h3>`+o.map((x,k)=>`<label data-k="${k}">${x[0]}</label>`).join("")+"<p id='qe'></p>";
 document.querySelectorAll("#qz label").forEach(l=>l.onclick=()=>{if(l.dataset.d)return;const ok=o[+l.dataset.k][1]==q[2];if(ok)sc++;document.querySelectorAll("#qz label").forEach((m,k)=>{m.dataset.d=1;if(o[k][1]==q[2])m.classList.add("ok")});if(!ok)l.classList.add("no");$("#qe").innerHTML=(ok?"✅ صحيح. ":"❌ خطأ. ")+q[3]+"<br><button class='b' onclick='qi++;sq()'>التالي</button>"})}
 nq();
+
+/* AI assistant: requires a deployed secure backend Worker URL */
+const AI_ENDPOINT = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+let aiHistory=[];
+function aiBubble(role,text){const d=document.createElement('div');d.className='aimsg '+(role==='user'?'user':'bot');d.textContent=text;$('#aimessages').appendChild(d);$('#aimessages').scrollTop=$('#aimessages').scrollHeight;}
+async function aiSend(text){text=(text||$('#aiquestion').value).trim();if(!text)return;
+ if(AI_ENDPOINT.includes('PASTE_YOUR_')){$('#aistatus').textContent='يلزم إعداد رابط الخادم أولاً؛ راجع ملف README المرفق.';return;}
+ if(text.length>1200){$('#aistatus').textContent='السؤال طويل؛ اختصره إلى 1200 حرف.';return;}
+ aiBubble('user',text);$('#aiquestion').value='';$('#aisend').disabled=true;$('#aistatus').textContent='جاري التفكير...';
+ aiHistory.push({role:'user',text});
+ try{const res=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:aiHistory.slice(-10)})});
+ const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'تعذر الاتصال بالمساعد. حاول لاحقاً.');
+ const answer=(data.answer||'لم أتمكن من إنشاء إجابة.').toString();aiHistory.push({role:'model',text:answer});aiBubble('bot',answer);$('#aistatus').textContent='تمت الإجابة';
+ }catch(err){aiHistory.pop();aiBubble('bot','عذراً، حدث خطأ: '+err.message+'\nيمكنك المحاولة مرة أخرى بعد قليل.');$('#aistatus').textContent='لم يتم إرسال السؤال';}
+ finally{$('#aisend').disabled=false;$('#aiquestion').focus();}
+}
+$('#aisend').addEventListener('click',()=>aiSend());
+$('#aiquestion').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend();}});
+$('#aiclear').addEventListener('click',()=>{aiHistory=[];$('#aimessages').innerHTML='';aiBubble('bot','بدأنا محادثة جديدة. ما سؤالك عن السكري؟');$('#aistatus').textContent='محادثة جديدة';});
+document.querySelectorAll('[data-ai]').forEach(b=>b.addEventListener('click',()=>{show('ai');$('#aiquestion').value=b.dataset.ai;aiSend(b.dataset.ai);}));
+
 </script></body></html>
