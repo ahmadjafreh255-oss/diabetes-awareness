@@ -140,7 +140,7 @@ document.querySelectorAll("#qz label").forEach(l=>l.onclick=()=>{if(l.dataset.d)
 nq();
 
 /* AI assistant: requires a deployed secure backend Worker URL */
-const AI_ENDPOINT = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const AI_ENDPOINT = "https://diabetes-awareness.ahmadjafreh255.workers.dev";
 let aiHistory=[];
 function aiBubble(role,text){const d=document.createElement('div');d.className='aimsg '+(role==='user'?'user':'bot');d.textContent=text;$('#aimessages').appendChild(d);$('#aimessages').scrollTop=$('#aimessages').scrollHeight;}
 async function aiSend(text){text=(text||$('#aiquestion').value).trim();if(!text)return;
